@@ -28,6 +28,10 @@ export default function PropertyDetailsPage() {
       <p className="my-3 text-3xl">৳{p.rent.toLocaleString()} <span className="text-base">/ {p.rentType}</span></p>
       <p>{p.bedrooms} bedrooms, {p.bathrooms} bathrooms</p>
       {p.description && <p className="mt-3">{p.description}</p>}
+      <p>Size: {p.size || "-"} sq ft</p>
+      <p>Amenities: {p.amenities?.join(", ") || "-"}</p>
+      <p>Extra features: {p.extraFeatures?.join(", ") || "-"}</p>
+      <p>Owner: {p.ownerName || "-"}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <BookingModal property={p} />
         <FavoriteButton id={id} />
