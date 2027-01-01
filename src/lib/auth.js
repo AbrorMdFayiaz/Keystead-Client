@@ -3,7 +3,18 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI);
+
+import { attachDatabasePool } from "@vercel/functions"; // keep only once, at the top
+
+let client = globalThis.mongoClient;
+if (!client) {
+  client = new MongoClient(process.env.MONGODB_URI, { maxIdleTimeMS: 5000 });
+  attachDatabasePool(client);
+  globalThis.mongoClient = client;
+}
+
+// Returns at once if connected, otherwise connects (with one retry)
+export const connectDB = () => client.connect().catch(() => client.connect());
 
 export const auth = betterAuth({
   database: mongodbAdapter(client.db(process.env.DB_NAME || "keystead"), { client }),
