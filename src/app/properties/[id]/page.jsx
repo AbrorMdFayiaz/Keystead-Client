@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import FavoriteButton from "@/components/property/FavoriteButton";
 import ReviewSection from "@/components/property/ReviewSection";
+import BookingModal from "@/components/property/BookingModal";
 
 export default function PropertyDetailsPage() {
   const { id } = useParams();
@@ -28,7 +29,7 @@ export default function PropertyDetailsPage() {
       <p>{p.bedrooms} bedrooms, {p.bathrooms} bathrooms</p>
       {p.description && <p className="mt-3">{p.description}</p>}
       <div className="mt-6 flex flex-wrap gap-3">
-        <button disabled className="btn">Book Property (Part 4)</button>
+        <BookingModal property={p} />
         <FavoriteButton id={id} />
       </div>
       <ReviewSection id={id} />
