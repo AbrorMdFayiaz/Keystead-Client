@@ -4,6 +4,7 @@ import Highlights from "@/components/home/Highlights";
 import Reviews from "@/components/home/Reviews";
 import SearchBar from "@/components/SearchBar";
 import { getJSON } from "@/lib/properties";
+import HowItWorks from "@/components/home/HowItWorks";
 
 export default async function HomePage() {
   const [items, reviews] = await Promise.all([
@@ -16,6 +17,7 @@ export default async function HomePage() {
       <div className="relative mx-auto -mt-12 max-w-6xl px-4"><SearchBar /></div>
       <Featured items={items} />
       <Highlights />
+      <HowItWorks />
       <Reviews items={reviews} />
     </>
   );
