@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 
-export default function ReviewSection({ id }) {
+export default function ReviewSection({ id, canReview }) {
   const [reviews, setReviews] = useState([]);
   const [message, setMessage] = useState("");
 
@@ -31,6 +31,7 @@ export default function ReviewSection({ id }) {
   return (
     <section className="mt-14">
       <h2 className="mb-4 text-3xl">Reviews</h2>
+      {canReview && (
       <form onSubmit={submit} className="flex max-w-lg flex-col gap-3">
         <select name="rating" required className="select">
           {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} stars</option>)}
@@ -39,6 +40,7 @@ export default function ReviewSection({ id }) {
         <button className="btn btn-brass">Submit Review</button>
         {message && <p>{message}</p>}
       </form>
+      )}
       {reviews.map((r) => (
         <div key={r._id} className="mt-4 border-b pb-4">
           <p className="font-bold">{r.name} <span className="text-[#b9975b]">{"★".repeat(r.rating)}</span></p>

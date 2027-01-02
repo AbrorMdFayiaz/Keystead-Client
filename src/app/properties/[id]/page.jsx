@@ -5,9 +5,11 @@ import { api } from "@/lib/api";
 import FavoriteButton from "@/components/property/FavoriteButton";
 import ReviewSection from "@/components/property/ReviewSection";
 import BookingModal from "@/components/property/BookingModal";
+import { authClient } from "@/lib/auth-client";
 
 export default function PropertyDetailsPage() {
   const { id } = useParams();
+  const { data: session } = authClient.useSession();
   const [p, setProperty] = useState(null);
   const [error, setError] = useState("");
 
@@ -17,6 +19,9 @@ export default function PropertyDetailsPage() {
 
   if (error) return <p className="p-10 text-error">{error}</p>;
   if (!p) return <div className="p-20 text-center"><span className="loading loading-spinner loading-lg" /></div>;
+  const user = session?.user;
+  const isOwn = Boolean(user) && p.ownerId === user.id;
+  const canAct = Boolean(user) && user.role !== "admin" && !isOwn;
 
   return (
     <div className="mx-auto max-w-5xl p-4">
@@ -33,10 +38,11 @@ export default function PropertyDetailsPage() {
       <p>Extra features: {p.extraFeatures?.join(", ") || "-"}</p>
       <p>Owner: {p.ownerName || "-"}</p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <BookingModal property={p} />
-        <FavoriteButton id={id} />
+        {canAct && <BookingModal property={p} />}
+        {canAct && <FavoriteButton id={id} />}
+        {isOwn && <p className="badge badge-lg">This is your property</p>}
       </div>
-      <ReviewSection id={id} />
+      <ReviewSection id={id} canReview={canAct} />
     </div>
   );
 }
