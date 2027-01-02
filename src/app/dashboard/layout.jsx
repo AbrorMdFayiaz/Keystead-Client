@@ -7,12 +7,14 @@ import { requireRole } from "@/lib/guard";
 export default async function DashboardLayout({ children }) {
   const { user } = await requireRole();
   const links = [["Overview", "/dashboard"], ["Profile", "/dashboard/profile"]];
-  if (user.role === "tenant")
+  if (user.role === "tenant" || user.role === "owner")
     links.push(["My Bookings", "/dashboard/tenant/bookings"], ["Favorites", "/dashboard/tenant/favorites"]);
 
-  if (user.role === "admin")
-  links.push(["Users", "/dashboard/admin/users"], ["Properties", "/dashboard/admin/properties"],
-    ["Bookings", "/dashboard/admin/bookings"], ["Transactions", "/dashboard/admin/transactions"]);
+  if (user.role === "admin") {
+  links.push(["Users", "/dashboard/admin/users"],        ["Properties", "/dashboard/admin/properties"],
+    ["Bookings", "/dashboard/admin/bookings"], ["Transactions", "/dashboard/admin/transactions"],
+    ["Owner Requests", "/dashboard/admin/owner-requests"]);
+  }
 
   if (user.role === "owner")
   links.push(
