@@ -6,10 +6,10 @@ export default function SidebarLinks({ links }) {
   const pathname = usePathname();
 
   return links.map(([name, href]) => {
-    const active =
-      href === "/dashboard"
-        ? pathname === href
-        : pathname === href || pathname.startsWith(`${href}/`);
+const active =
+  href === "/dashboard" || href === "/dashboard/owner"
+    ? pathname === href
+    : pathname === href || pathname.startsWith(`${href}/`);
 
     return (
       <Link
